@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-seed="sky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Nexo Apps — Aplicaciones Android Material You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-shape: cubic-bezier(0.22, 1, 0.36, 1);
+      --spring-standard: cubic-bezier(0.2, 0, 0, 1);
+      --dur: 460ms;
+      --r-sm: 14px;
+      --r-md: 22px;
+      --r-lg: 30px;
+      --r-xl: 38px;
+      --r-pill: 999px;
+    }
+
+    html[data-theme="dark"][data-seed="sky"] {
+      --md-primary: #9fc9ff;
+      --md-on-primary: #00315c;
+      --md-primary-container: #154877;
+      --md-on-primary-container: #d2e4ff;
+      --md-secondary-container: #3b4858;
+      --md-on-secondary-container: #d6e4f7;
+      --md-tertiary: #d4bee5;
+      --md-tertiary-container: #504060;
+      --md-on-tertiary-container: #f0dbff;
+      --md-surface: #101418;
+      --md-surface-low: #181c20;
+      --md-surface-container: #1c2024;
+      --md-surface-high: #272a2f;
+      --md-surface-highest: #32353a;
+      --md-on-surface: #e0e3e8;
+      --md-on-surface-variant: #c3c7cf;
+      --md-outline-variant: #43474e;
+      --promo-bg: #172a40;
+      --promo-border: #325479;
+      --promo-accent: #9fc9ff;
+      --promo-on-accent: #00315c;
+      --glass: rgba(28, 32, 36, 0.86);
+    }
+    html[data-theme="light"][data-seed="sky"] {
+      --md-primary: #33618d;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d2e4ff;
+      --md-on-primary-container: #001c37;
+      --md-secondary-container: #d6e4f7;
+      --md-on-secondary-container: #0f1c2b;
+      --md-tertiary: #6a5778;
+      --md-tertiary-container: #f0dbff;
+      --md-on-tertiary-container: #241531;
+      --md-surface: #f7f9ff;
+      --md-surface-low: #f1f4f9;
+      --md-surface-container: #ebeef3;
+      --md-surface-high: #e6e8ee;
+      --md-surface-highest: #e0e2e8;
+      --md-on-surface: #181c20;
+      --md-on-surface-variant: #43474e;
+      --md-outline-variant: #c3c7cf;
+      --promo-bg: #d9e9ff;
+      --promo-border: #9ec0ea;
+      --promo-accent: #1d4e7d;
+      --promo-on-accent: #ffffff;
+      --glass: rgba(235, 238, 243, 0.9);
+    }
+
+    html[data-theme="dark"][data-seed="lavender"] {
+      --md-primary: #d0bcff;
+      --md-on-primary: #381e72;
+      --md-primary-container: #4f378b;
+      --md-on-primary-container: #eaddff;
+      --md-secondary-container: #4a4458;
+      --md-on-secondary-container: #e8def8;
+      --md-tertiary: #efb8c8;
+      --md-tertiary-container: #633b48;
+      --md-on-tertiary-container: #ffd8e4;
+      --md-surface: #141218;
+      --md-surface-low: #1d1b20;
+      --md-surface-container: #211f26;
+      --md-surface-high: #2b2930;
+      --md-surface-highest: #36343b;
+      --md-on-surface: #e6e0e9;
+      --md-on-surface-variant: #cac4d0;
+      --md-outline-variant: #49454f;
+      --promo-bg: #1f2238;
+      --promo-border: #3c426a;
+      --promo-accent: #d0bcff;
+      --promo-on-accent: #381e72;
+      --glass: rgba(33, 31, 38, 0.86);
+    }
+    html[data-theme="light"][data-seed="lavender"] {
+      --md-primary: #6750a4;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #eaddff;
+      --md-on-primary-container: #21005d;
+      --md-secondary-container: #e8def8;
+      --md-on-secondary-container: #1d192b;
+      --md-tertiary: #7d5260;
+      --md-tertiary-container: #ffd8e4;
+      --md-on-tertiary-container: #31111d;
+      --md-surface: #fef7ff;
+      --md-surface-low: #f7f2fa;
+      --md-surface-container: #f3edf7;
+      --md-surface-high: #ece6f0;
+      --md-surface-highest: #e6e0e9;
+      --md-on-surface: #1d1b20;
+      --md-on-surface-variant: #49454f;
+      --md-outline-variant: #cac4d0;
+      --promo-bg: #e7e2ff;
+      --promo-border: #b9ade8;
+      --promo-accent: #4f378b;
+      --promo-on-accent: #ffffff;
+      --glass: rgba(243, 237, 247, 0.9);
+    }
+
+    html[data-theme="dark"][data-seed="sage"] {
+      --md-primary: #a6d49f;
+      --md-on-primary: #143812;
+      --md-primary-container: #2b4f27;
+      --md-on-primary-container: #c2f0ba;
+      --md-secondary-container: #3c4b37;
+      --md-on-secondary-container: #d7e8cd;
+      --md-tertiary: #a0cfd4;
+      --md-tertiary-container: #1f4e52;
+      --md-on-tertiary-container: #bcebf0;
+      --md-surface: #111410;
+      --md-surface-low: #191d18;
+      --md-surface-container: #1d211c;
+      --md-surface-high: #272b26;
+      --md-surface-highest: #323630;
+      --md-on-surface: #e1e4dc;
+      --md-on-surface-variant: #c2c8bd;
+      --md-outline-variant: #424940;
+      --promo-bg: #17272e;
+      --promo-border: #2e4e59;
+      --promo-accent: #a0cfd4;
+      --promo-on-accent: #00363b;
+      --glass: rgba(29, 33, 28, 0.86);
+    }
+    html[data-theme="light"][data-seed="sage"] {
+      --md-primary: #40683c;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #c2f0ba;
+      --md-on-primary-container: #022103;
+      --md-secondary-container: #d7e8cd;
+      --md-on-secondary-container: #121f0e;
+      --md-tertiary: #38656a;
+      --md-tertiary-container: #bcebf0;
+      --md-on-tertiary-container: #002023;
+      --md-surface: #f7fbf2;
+      --md-surface-low: #f1f5ec;
+      --md-surface-container: #ecefe6;
+      --md-surface-high: #e6e9e1;
+      --md-surface-highest: #e0e4db;
+      --md-on-surface: #191d18;
+      --md-on-surface-variant: #424940;
+      --md-outline-variant: #c2c8bd;
+      --promo-bg: #dcf1f3;
+      --promo-border: #9ec8cc;
+      --promo-accent: #1f4e52;
+      --promo-on-accent: #ffffff;
+      --glass: rgba(236, 239, 230, 0.9);
+    }
+
+    html[data-theme="dark"][data-seed="terracotta"] {
+      --md-primary: #ffb599;
+      --md-on-primary: #55200b;
+      --md-primary-container: #72361f;
+      --md-on-primary-container: #ffdbce;
+      --md-secondary-container: #5d4036;
+      --md-on-secondary-container: #ffdbce;
+      --md-tertiary: #d8c58d;
+      --md-tertiary-container: #53461a;
+      --md-on-tertiary-container: #f5e1a7;
+      --md-surface: #1a120f;
+      --md-surface-low: #221a17;
+      --md-surface-container: #271e1b;
+      --md-surface-high: #322825;
+      --md-surface-highest: #3d332f;
+      --md-on-surface: #f1dfd8;
+      --md-on-surface-variant: #d8c2ba;
+      --md-outline-variant: #53433e;
+      --promo-bg: #2a2018;
+      --promo-border: #5a4231;
+      --promo-accent: #ffb599;
+      --promo-on-accent: #55200b;
+      --glass: rgba(39, 30, 27, 0.86);
+    }
+    html[data-theme="light"][data-seed="terracotta"] {
+      --md-primary: #8f4c34;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ffdbce;
+      --md-on-primary-container: #380d00;
+      --md-secondary-container: #ffdbce;
+      --md-on-secondary-container: #2c160d;
+      --md-tertiary: #6c5d2f;
+      --md-tertiary-container: #f5e1a7;
+      --md-on-tertiary-container: #231b00;
+      --md-surface: #fff8f5;
+      --md-surface-low: #fff1eb;
+      --md-surface-container: #f9ebe5;
+      --md-surface-high: #f4e5df;
+      --md-surface-highest: #eee0da;
+      --md-on-surface: #221a17;
+      --md-on-surface-variant: #53433e;
+      --md-outline-variant: #d8c2ba;
+      --promo-bg: #ffede4;
+      --promo-border: #dfb7a3;
+      --promo-accent: #72361f;
+      --promo-on-accent: #ffffff;
+      --glass: rgba(249, 235, 229, 0.9);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 420ms ease, color 300ms ease;
+    }
+    body.modal-open { overflow: hidden; }
+
+    .ic {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      display: inline-block;
+      transition: transform var(--dur) var(--spring);
+    }
+    .ic.sm { width: 17px; height: 17px; }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .amb-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.22;
+      transition: background-color 650ms ease;
+    }
+    html[data-theme="light"] .amb-blob { opacity: 0.36; }
+    .amb-1 { width: 460px; height: 460px; background: var(--md-primary-container); top: -150px; left: -120px; }
+    .amb-2 { width: 420px; height: 420px; background: var(--md-tertiary-container); bottom: -100px; right: -100px; }
+
+    /* CÁPSULA SUPERIOR FLOTANTE */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 16px 6px;
+    }
+    .navbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-radius: var(--r-pill);
+      padding: 8px 10px 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+      animation: navDrop 560ms var(--spring) both;
+    }
+    @keyframes navDrop {
+      from { opacity: 0; transform: translateY(-20px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--md-on-surface);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.02rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 380ms var(--spring);
+    }
+    .brand:active { transform: scale(0.95); }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: grid;
+      place-items: center;
+      transition: border-radius 340ms var(--spring-shape), transform var(--dur) var(--spring);
+    }
+    .brand:hover .brand-icon { border-radius: 18px; transform: rotate(10deg) scale(1.06); }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+    .nav-pill {
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 18px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition: background-color 220ms ease, color 220ms ease, border-radius 340ms var(--spring-shape), transform 380ms var(--spring);
+    }
+    .nav-pill:hover { background: var(--md-surface-high); color: var(--md-on-surface); border-radius: 12px; transform: translateY(-1px); }
+    .nav-pill:active { transform: scale(0.93); border-radius: 10px; }
+    .nav-pill.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-radius: 18px; }
+
+    .nav-right { display: flex; align-items: center; gap: 6px; position: relative; }
+    .round-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 19px;
+      border: none;
+      background: var(--md-surface-high);
+      color: var(--md-on-surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-radius 340ms var(--spring-shape), transform var(--dur) var(--spring), background-color 220ms ease;
+    }
+    .round-btn:hover {
+      border-radius: 12px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      transform: scale(1.06);
+    }
+    .round-btn:active { border-radius: 10px; transform: scale(0.88); }
+    #styleMenuBtn:hover .ic { transform: rotate(-14deg) scale(1.1); }
+    #themeBtn:hover .ic { transform: rotate(28deg) scale(1.12); }
+    #mobileMenuBtn:hover .ic { transform: scaleX(1.12); }
+    [data-share-store]:hover .ic { transform: scale(1.12) translateY(-1px); }
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 760px) { .mobile-menu-btn { display: grid; } }
+
+    .popover {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: 268px;
+      background: var(--md-surface-high);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      z-index: 65;
+      opacity: 0;
+      transform: translateY(-12px) scale(0.88);
+      transform-origin: top right;
+      pointer-events: none;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+      transition: opacity 220ms ease, transform var(--dur) var(--spring);
+    }
+    .popover.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .pop-title { font-family: var(--font-display); font-weight: 800; font-size: 1rem; margin-bottom: 3px; }
+    .pop-sub { font-size: 0.77rem; color: var(--md-on-surface-variant); margin-bottom: 14px; }
+    .seed-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; justify-items: center; }
+    .seed-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-radius 340ms var(--spring-shape), transform var(--dur) var(--spring), box-shadow 240ms ease;
+    }
+    .seed-btn:hover { transform: scale(1.1); border-radius: 15px; }
+    .seed-btn:active { transform: scale(0.88); border-radius: 12px; }
+    .seed-btn.active {
+      border-radius: 22px;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 2.5px var(--md-surface-high), 0 0 0 5px var(--md-on-surface);
+    }
+    .seed-btn[data-seed="sky"]        { background: #9fc9ff; }
+    .seed-btn[data-seed="lavender"]   { background: #d0bcff; }
+    .seed-btn[data-seed="sage"]       { background: #a6d49f; }
+    .seed-btn[data-seed="terracotta"] { background: #ffb599; }
+    .pop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(128, 134, 145, 0.2);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .mobile-nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav-item {
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 18px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 180ms ease, transform var(--dur) var(--spring), border-radius 340ms var(--spring-shape);
+    }
+    .mobile-nav-item:hover { background: var(--md-surface-highest); transform: translateX(4px); border-radius: 13px; }
+    .mobile-nav-item:active { transform: scale(0.96); }
+
+    /* BOTONES EXPRESSIVE YOU */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 26px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-radius 340ms var(--spring-shape), transform var(--dur) var(--spring), background-color 240ms ease;
+    }
+    .btn:hover { border-radius: 15px; transform: translateY(-2px) scale(1.025); }
+    .btn:active { border-radius: 12px; transform: scale(0.92); }
+    .btn-primary {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      padding: 15px 26px;
+      font-size: 0.96rem;
+      min-height: 52px;
+      border-radius: 26px;
+    }
+    .btn-tonal   { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .btn-sm { padding: 9px 16px; font-size: 0.82rem; border-radius: 20px; min-height: 38px; }
+    .btn-sm:hover { border-radius: 13px; }
+    .btn-sm:active { border-radius: 10px; }
+    .btn-ghost-sm {
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface);
+      padding: 13px 18px;
+      font-size: 0.84rem;
+      min-height: 48px;
+    }
+    .btn-ghost-sm:hover { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+    .btn-back:hover .ic { transform: translateX(-5px) scale(1.1); }
+    .btn-back:active .ic { transform: translateX(-8px) scale(0.92); }
+    .btn-fwd:hover .ic { transform: translateX(5px) scale(1.1); }
+    .btn-fwd:active .ic { transform: translateX(8px) scale(0.92); }
+    .btn-apps:hover .ic { transform: rotate(90deg) scale(1.08); }
+    .btn-store-dl:hover .ic { transform: translateY(-2px) rotate(-8deg) scale(1.1); }
+    .btn-clock:hover .ic { transform: rotate(22deg) scale(1.08); }
+
+    @keyframes expressiveTap {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(0.91); border-radius: 12px; }
+      68%  { transform: scale(1.05); border-radius: 16px; }
+      100% { transform: scale(1); }
+    }
+    @keyframes expressiveCardTap {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(0.96); }
+      75%  { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    @keyframes expressiveBackArrow {
+      0%   { transform: translateX(0) scale(1); }
+      35%  { transform: translateX(-7px) scale(1.12); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    .is-tapped { animation: expressiveTap 420ms var(--spring); }
+    .app-card.is-tapped, .screen-card.is-tapped { animation: expressiveCardTap 380ms var(--spring); }
+    .btn-back.is-tapped .ic { animation: expressiveBackArrow 380ms var(--spring); }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.22;
+      transform: scale(0);
+      pointer-events: none;
+      animation: rip 520ms var(--spring-standard) forwards;
+    }
+    @keyframes rip { to { transform: scale(3.2); opacity: 0; } }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    section { scroll-margin-top: 84px; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ENCABEZADO CORTO (HERO COMPACTO Y EXPRESIVO) */
+    .hero {
+      padding: 8px 4px 0;
+      max-width: 720px;
+    }
+    .origin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--r-pill);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.45rem, 7vw, 3.9rem);
+      line-height: 0.98;
+      letter-spacing: -0.038em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--md-primary); }
+    .hero-copy {
+      font-size: 0.96rem;
+      line-height: 1.56;
+      color: var(--md-on-surface-variant);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--md-primary);
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 4.4vw, 2.35rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .section-sub { font-size: 0.92rem; color: var(--md-on-surface-variant); margin-top: 6px; max-width: 620px; }
+
+    /* CATÁLOGO: SUPERFICIES TONALES Y FORMAS EXPRESSIVE CON JERARQUÍA */
+    .connected-filter {
+      position: relative;
+      display: inline-flex;
+      gap: 2px;
+      background: var(--md-surface-container);
+      padding: 4px;
+      border-radius: 26px;
+      isolation: isolate;
+    }
+    .filter-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
+      width: 72px;
+      background: var(--md-primary);
+      border-radius: 22px;
+      z-index: 0;
+      pointer-events: none;
+      transition: transform 440ms var(--spring), width 440ms var(--spring);
+    }
+    .filter-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 10px 18px;
+      border-radius: 22px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: color 240ms ease, transform 340ms var(--spring);
+    }
+    .filter-btn:hover:not(.active) { color: var(--md-on-surface); }
+    .filter-btn:active { transform: scale(0.94); }
+    .filter-btn.active { color: var(--md-on-primary); }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 18px;
+    }
+    .app-card {
+      background: var(--md-surface-container);
+      border: none;
+      border-radius: 36px 22px 36px 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--md-on-surface);
+      position: relative;
+      overflow: hidden;
+      transition: opacity 460ms var(--spring-standard), transform 560ms var(--spring), background-color 240ms ease, border-radius 340ms var(--spring-shape);
+    }
+    .app-card[data-open="alcancia"] {
+      background: var(--md-surface-high);
+      border-radius: 38px 20px 38px 20px;
+    }
+    .app-card[data-open="clima"] {
+      background: var(--md-surface-low);
+      border-radius: 22px 38px 22px 38px;
+    }
+    .app-card:hover { transform: translateY(-6px) scale(1.012); border-radius: 28px; }
+    .app-card:active { transform: scale(0.96); }
+    .app-card.hidden { display: none; }
+
+    .app-card-head { display: flex; align-items: center; gap: 16px; }
+    .app-icon-img {
+      width: 74px;
+      height: 74px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      transition: transform var(--dur) var(--spring), border-radius 340ms var(--spring-shape);
+    }
+    .app-card:hover .app-icon-img { transform: scale(1.07) rotate(-4deg); border-radius: 28px; }
+    .app-card-title { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; line-height: 1.08; letter-spacing: -0.02em; }
+    .app-card-cat { font-size: 0.8rem; color: var(--md-on-surface-variant); margin-top: 3px; }
+    .status-chip {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface-variant);
+    }
+    .status-chip.live { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .app-card p { font-size: 0.9rem; line-height: 1.54; color: var(--md-on-surface-variant); }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      background: transparent;
+      border-top: 1px solid rgba(128, 134, 145, 0.16);
+    }
+    .store-cta-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--md-primary);
+    }
+    .app-card:hover .store-cta-hint .ic { transform: translateX(4px); }
+
+    /* CÓMO SE DESARROLLA: SUPERFICIES TONALES CON FORMAS VARIADAS */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 14px;
+    }
+    .proc-card {
+      background: var(--md-surface-low);
+      border: none;
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 460ms var(--spring-standard), transform 560ms var(--spring), background-color 220ms ease, border-radius 340ms var(--spring-shape);
+    }
+    .proc-card:nth-child(2n) { background: var(--md-surface-container); border-radius: 34px 20px 34px 20px; }
+    .proc-card:nth-child(3) { border-radius: 20px 34px 20px 34px; }
+    .proc-card:hover { transform: translateY(-4px); background: var(--md-surface-high); border-radius: 24px; }
+    .proc-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      transition: border-radius 340ms var(--spring-shape), transform 420ms var(--spring);
+    }
+    .proc-card:nth-child(2) .proc-num { border-radius: 21px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .proc-card:nth-child(3) .proc-num { border-radius: 18px 8px 18px 8px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .proc-card:hover .proc-num { border-radius: 21px; transform: rotate(-6deg) scale(1.08); }
+    .proc-card h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; }
+    .proc-card p { font-size: 0.87rem; line-height: 1.54; color: var(--md-on-surface-variant); }
+
+    footer {
+      border-top: 1px solid rgba(128, 134, 145, 0.18);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--md-on-surface-variant);
+      font-size: 0.84rem;
+    }
+
+    /* Animaciones de aparición con histéresis */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 460ms var(--spring-standard), transform 560ms var(--spring);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .reveal-delay-1 { transition-delay: 55ms; }
+    .reveal-delay-2 { transition-delay: 110ms; }
+    .reveal-delay-3 { transition-delay: 165ms; }
+
+    /* VISTA TIENDA PANTALLA COMPLETA */
+    .store-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--md-surface);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(34px) scale(0.97);
+      border-radius: 32px;
+      transition: opacity 240ms ease, transform 460ms var(--spring), border-radius 400ms var(--spring-shape);
+    }
+    .store-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+      border-radius: 0;
+    }
+
+    .store-topbar {
+      flex: 0 0 auto;
+      z-index: 15;
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      padding: 12px 16px;
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 280ms ease, transform 480ms var(--spring);
+    }
+    .store-overlay.open .store-topbar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .store-topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .store-topbar-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-width: 0;
+    }
+    .store-topbar-chip {
+      margin: 0;
+      max-width: 44vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (max-width: 400px) {
+      .store-topbar-chip { max-width: 36vw; font-size: 0.66rem; padding: 3px 8px; }
+      .store-topbar .btn-back { padding: 8px 12px; font-size: 0.78rem; }
+    }
+    .store-overlay.open .btn-back {
+      animation: backBtnEnter 560ms var(--spring) 80ms both;
+    }
+    @keyframes backBtnEnter {
+      from { opacity: 0; transform: translateX(-14px) scale(0.92); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .store-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .store-body {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px calc(134px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .store-bottom-bar {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(24px) scale(0.92);
+      z-index: 95;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-radius: var(--r-pill);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease, transform 460ms var(--spring);
+    }
+    .store-bottom-bar.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    .store-bottom-bar .btn-primary {
+      padding: 13px 22px;
+      font-size: 0.9rem;
+      min-height: 48px;
+    }
+    @media (max-width: 440px) {
+      .store-bottom-bar .btn { padding: 11px 14px; font-size: 0.78rem; min-height: 44px; }
+    }
+
+    .store-header {
+      background: var(--md-surface-container);
+      border-radius: 36px 24px 36px 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: opacity 460ms var(--spring-standard), transform 560ms var(--spring);
+    }
+    .store-identity { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .store-icon-lg {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      transition: transform var(--dur) var(--spring), border-radius 340ms var(--spring-shape);
+    }
+    .store-header:hover .store-icon-lg { transform: scale(1.04) rotate(-3deg); border-radius: 32px; }
+    .store-app-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.1rem, 5vw, 2.85rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    .store-dev-link {
+      display: inline-block;
+      color: var(--md-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .store-tagline {
+      font-size: 0.94rem;
+      color: var(--md-on-surface-variant);
+      margin-top: 8px;
+      max-width: 560px;
+      line-height: 1.52;
+    }
+
+    .store-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(128, 134, 145, 0.16);
+    }
+    .metric-cell {
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 20px;
+      background: var(--md-surface-high);
+      transition: transform 380ms var(--spring), border-radius 340ms var(--spring-shape);
+    }
+    .metric-cell:nth-child(odd) { border-radius: 22px 14px 22px 14px; }
+    .metric-cell:hover { transform: translateY(-2px); border-radius: 16px; }
+    .metric-val { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--md-on-surface); }
+    .metric-lbl { font-size: 0.72rem; color: var(--md-on-surface-variant); margin-top: 3px; }
+
+    /* CARRUSEL HORIZONTAL DESLIZABLE CON SCROLL-SNAP */
+    .screens-rail {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 2px;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+    .screens-rail::-webkit-scrollbar { display: none; }
+    .screen-card {
+      flex: 0 0 62%;
+      min-width: 174px;
+      max-width: 215px;
+      scroll-snap-align: start;
+      background: var(--md-surface-container);
+      border: none;
+      border-radius: 26px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: inherit;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 460ms var(--spring-standard), transform var(--dur) var(--spring), background-color 220ms ease, border-radius 340ms var(--spring-shape);
+    }
+    .screen-card:hover { transform: translateY(-4px) scale(1.02); background: var(--md-surface-high); border-radius: 21px; }
+    .screen-card:active { transform: scale(0.96); }
+    .screen-frame {
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      border-radius: 19px;
+      overflow: hidden;
+      display: block;
+      background: #101418;
+    }
+    .screen-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+    .screen-cap {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--md-on-surface-variant);
+      padding-bottom: 4px;
+    }
+
+    .store-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: var(--md-surface-low);
+      border: none;
+      border-radius: 28px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: opacity 460ms var(--spring-standard), transform 560ms var(--spring), background-color 220ms ease;
+    }
+    .info-card:nth-child(2) { background: var(--md-surface-container); border-radius: 22px 34px 22px 34px; }
+    .info-card.privacy-card { background: var(--md-surface-high); border-radius: 32px; }
+    .info-card h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.18rem; }
+    .info-card p, .info-card li { font-size: 0.9rem; line-height: 1.56; color: var(--md-on-surface-variant); }
+    .info-list { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .safety-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .safety-pill {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: var(--md-surface-container);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--md-on-surface);
+      transition: transform 360ms var(--spring), border-radius 320ms var(--spring-shape), background-color 220ms ease;
+    }
+    .safety-pill:hover { transform: translateY(-2px) scale(1.03); border-radius: 12px; background: var(--md-primary-container); color: var(--md-on-primary-container); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(10, 12, 16, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox-stage {
+      height: min(74vh, 640px);
+      aspect-ratio: 9 / 19;
+      max-width: 90vw;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: #0d1014;
+      transform: scale(0.86);
+      transition: transform var(--dur) var(--spring);
+    }
+    .lightbox.open .lightbox-stage { transform: scale(1); }
+    .lightbox-stage img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .lightbox-cap { color: #e6e0e9; font-weight: 700; font-family: var(--font-display); text-align: center; }
+
+    .toast {
+      position: fixed;
+      bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(22px) scale(0.92);
+      background: var(--md-on-surface);
+      color: var(--md-surface);
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      text-align: center;
+      max-width: calc(100vw - 32px);
+      transition: opacity 220ms ease, transform var(--dur) var(--spring);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+    /* Respeta prefers-reduced-motion en todas las animaciones y transiciones */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal, .reveal.is-visible { opacity: 1; transform: none; }
+      .is-tapped, .btn-back.is-tapped .ic { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <linearGradient id="bgAlc" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#356f54"/>
+        <stop offset="100%" stop-color="#1d3c2e"/>
+      </linearGradient>
+      <linearGradient id="bgClima" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5ca4f2"/>
+        <stop offset="100%" stop-color="#225596"/>
+      </linearGradient>
+      <radialGradient id="sunClima" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff0ad"/>
+        <stop offset="100%" stop-color="#ffca69"/>
+      </radialGradient>
+      <symbol id="icon-alcancia" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="url(#bgAlc)"/>
+        <circle cx="50" cy="24" r="9.5" fill="#ffd97d"/>
+        <text x="50" y="28.2" text-anchor="middle" font-size="11" font-weight="800" fill="#6b4b00" font-family="system-ui, sans-serif">$</text>
+        <rect x="42" y="37" width="16" height="4" rx="2" fill="#13291f"/>
+        <path d="M27 57c0-11.5 10.2-20 23-20 9.6 0 17.8 4.6 21.1 11.4l5.4 1.6a3.5 3.5 0 0 1 2.5 3.4v5.2a3.5 3.5 0 0 1-2.5 3.4l-4.2 1.2c-1.5 4.4-4.5 8.1-8.5 10.6V79a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3v-2.2a27 27 0 0 1-9.6 0V79a3 3 0 0 1-3 3h-5a3 3 0 0 1-3-3v-6.4C29.4 68.7 27 63.1 27 57z" fill="#c2f0ba"/>
+        <path d="M36 42l-7-6 1 11z" fill="#a6d49f"/>
+        <circle cx="62" cy="52" r="2.7" fill="#1d3c2e"/>
+        <path d="M27 58c-5 0-6-5-3-7" stroke="#c2f0ba" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+      </symbol>
+      <symbol id="icon-clima" viewBox="0 0 100 100">
+        <rect width="100" height="100" fill="url(#bgClima)"/>
+        <circle cx="62" cy="36" r="18" fill="url(#sunClima)"/>
+        <path d="M30 72h39a13 13 0 0 0 1.4-25.9A18 18 0 0 0 36 42.5 15 15 0 0 0 30 72z" fill="#f3f8ff"/>
+        <path d="M30 72h39a13 13 0 0 0 9.6-4.2c-4.5 1.8-9.8 2.2-15.6 2.2H27c-3.8 0-7.2-1.2-9.8-3.2A15 15 0 0 0 30 72z" fill="#d2e4ff" opacity="0.65"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="amb-blob amb-1"></div>
+    <div class="amb-blob amb-2"></div>
+  </div>
+
+  <!-- CÁPSULA SUPERIOR FLOTANTE -->
+  <header class="nav-wrap">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" data-scroll="#inicio">
+        <span class="brand-icon">
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>Nexo Apps</span>
+      </a>
+
+      <div class="nav-links">
+        <button class="nav-pill active" data-scroll="#inicio">Inicio</button>
+        <button class="nav-pill" data-scroll="#apps">Apps</button>
+        <button class="nav-pill" data-scroll="#proceso">Cómo desarrollo</button>
+      </div>
+
+      <div class="nav-right">
+        <button class="round-btn" id="styleMenuBtn" aria-label="Wallpaper &amp; Style" title="Wallpaper &amp; Style">
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2 1.8 1.8 0 0 1 1.8-1.8H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="8" cy="11" r="1" fill="currentColor"/><circle cx="11.5" cy="7.8" r="1" fill="currentColor"/><circle cx="15.5" cy="9.2" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="round-btn" id="themeBtn" aria-label="Cambiar modo claro/oscuro" title="Modo claro/oscuro">
+          <svg class="ic sm" id="themeSvg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="round-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+
+        <div class="popover" id="stylePopover" role="menu">
+          <div class="pop-title">Wallpaper &amp; Style</div>
+          <div class="pop-sub">Colores Material You adaptables</div>
+          <div class="seed-grid">
+            <button class="seed-btn active" data-seed="sky" title="Azul" aria-label="Color Azul"></button>
+            <button class="seed-btn" data-seed="lavender" title="Lavanda" aria-label="Color Lavanda"></button>
+            <button class="seed-btn" data-seed="sage" title="Salvia" aria-label="Color Salvia"></button>
+            <button class="seed-btn" data-seed="terracotta" title="Terracota" aria-label="Color Terracota"></button>
+          </div>
+          <div class="pop-row">
+            <span>Tema actual</span>
+            <button class="btn btn-tonal btn-sm" id="popThemeSwitch" style="padding:6px 12px;font-size:0.76rem;">Oscuro</button>
+          </div>
+        </div>
+
+        <div class="popover" id="mobilePopover" role="menu">
+          <div class="mobile-nav-list">
+            <button class="mobile-nav-item" data-scroll="#inicio">Inicio <span>→</span></button>
+            <button class="mobile-nav-item" data-scroll="#apps">Catálogo de Apps <span>→</span></button>
+            <button class="mobile-nav-item" data-scroll="#proceso">Cómo desarrollo <span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ENCABEZADO CORTO -->
+    <section class="hero reveal is-visible" id="inicio">
+      <div class="origin-badge">
+        <svg class="ic sm" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        Aplicaciones Android • Hecho en México
+      </div>
+      <h1>Herramientas pensadas para tu <span>día a día</span></h1>
+      <p class="hero-copy">
+        Apps ligeras desarrolladas en México con <strong>Material You</strong> y <strong>Material 3 Expressive</strong> para tus finanzas personales, metas de ahorro y pronóstico del clima, con una experiencia limpia, fluida y privada.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-apps" data-scroll="#apps">
+          <svg class="ic sm" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="2"/><rect x="14" y="4" width="6" height="6" rx="2"/><rect x="4" y="14" width="6" height="6" rx="2"/><rect x="14" y="14" width="6" height="6" rx="2"/></svg>
+          Explorar Apps
+        </button>
+        <button class="btn btn-tonal btn-fwd" data-scroll="#proceso">
+          Cómo se desarrollan
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE APPS -->
+    <section id="apps" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Catálogo oficial</div>
+          <h2>Apps disponibles</h2>
+          <p class="section-sub">Toca cualquier aplicación para abrir su ficha completa estilo tienda Material You.</p>
+        </div>
+      </div>
+
+      <div class="apps-grid">
+        <article class="app-card reveal" data-status="live" data-open="alcancia" tabindex="0" role="button" aria-label="Abrir ficha de Alcancía">
+          <div class="app-card-head">
+            <div class="app-icon-img"><svg viewBox="0 0 100 100"><use href="#icon-alcancia"/></svg></div>
+            <div>
+              <div class="app-card-title">Alcancía</div>
+              <div class="app-card-cat">Finanzas personales • Utilidad</div>
+              <span class="status-chip live">Disponible • v18.0</span>
+            </div>
+          </div>
+          <p>
+            Registra gastos, ingresos y metas de ahorro con voz o texto, arma tu lista de compras en vivo y usa tu propia clave de IA de forma opcional.
+          </p>
+          <div class="card-foot">
+            <span class="store-cta-hint">
+              Abrir página de tienda
+              <svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span style="font-size:0.76rem;color:var(--md-on-surface-variant);font-weight:600;">Orion Store + GitHub</span>
+          </div>
+        </article>
+
+        <article class="app-card reveal reveal-delay-1" data-status="live" data-open="clima" tabindex="0" role="button" aria-label="Abrir ficha de Clima">
+          <div class="app-card-head">
+            <div class="app-icon-img"><svg viewBox="0 0 100 100"><use href="#icon-clima"/></svg></div>
+            <div>
+              <div class="app-card-title">Clima</div>
+              <div class="app-card-cat">Meteorología • Utilidad</div>
+              <span class="status-chip live">Disponible en GitHub · Pronto en Orion</span>
+            </div>
+          </div>
+          <p>
+            Pronóstico local minimalista para Android moderno, tarjetas suaves Material You, cero anuncios e IA opcional con tu propia clave.
+          </p>
+          <div class="card-foot">
+            <span class="store-cta-hint">
+              Abrir página de tienda
+              <svg class="ic sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span style="font-size:0.76rem;color:var(--md-on-surface-variant);font-weight:600;">GitHub + Pronto en Orion</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CÓMO SE DESARROLLA CADA APP -->
+    <section id="proceso" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Sobre el desarrollo</div>
+          <h2>Cómo se desarrolla cada app</h2>
+          <p class="section-sub">
+            Desde una necesidad cotidiana hasta un APK firmado y listo para instalar con actualizaciones limpias.
+          </p>
+        </div>
+      </div>
+
+      <div class="process-grid">
+        <article class="proc-card reveal">
+          <div class="proc-num">01</div>
+          <h3>Diseño Expressive &amp; Material You</h3>
+          <p>Superficies tonales mate, colores Material You adaptables, esquinas redondeadas amplias y animaciones con física de resorte.</p>
+        </article>
+        <article class="proc-card reveal reveal-delay-1">
+          <div class="proc-num">02</div>
+          <h3>Código Kotlin e IA opcional</h3>
+          <p>Construidas de forma nativa en Android con Compose. Cuando incluyen IA, usa tu propia clave de IA (viene vacía al instalar) para cuidar tu privacidad.</p>
+        </article>
+        <article class="proc-card reveal reveal-delay-2">
+          <div class="proc-num">03</div>
+          <h3>Compilación en la nube</h3>
+          <p>Cada versión se compila automáticamente en GitHub Actions con firma fija para que puedas actualizar sin perder tus datos.</p>
+        </article>
+        <article class="proc-card reveal reveal-delay-3">
+          <div class="proc-num">04</div>
+          <h3>Distribución abierta</h3>
+          <p>Disponibles en Orion Store y en GitHub Releases con capturas, notas de versión y transparencia en permisos.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Nexo Apps</strong> • Apps Android desarrolladas en México</div>
+      <div>Material You • Material 3 Expressive</div>
+    </footer>
+  </main>
+
+  <!-- VISTA TIENDA: ALCANCÍA -->
+  <div class="store-overlay" id="store-alcancia" role="dialog" aria-modal="true" aria-labelledby="alcanciaStoreTitle">
+    <div class="store-topbar">
+      <div class="store-topbar-inner">
+        <button class="btn btn-tonal btn-sm btn-back" data-close="alcancia">
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Volver a Tienda
+        </button>
+        <div class="store-topbar-right">
+          <span class="status-chip live store-topbar-chip">Disponible • v18.0</span>
+          <button class="round-btn" data-share-store="alcancia" aria-label="Compartir Alcancía" title="Compartir enlace">
+            <svg class="ic sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="store-scroll">
+      <div class="store-body">
+        <div class="store-header reveal">
+          <div class="store-identity">
+            <div class="store-icon-lg"><svg viewBox="0 0 100 100"><use href="#icon-alcancia"/></svg></div>
+            <div>
+              <div class="store-app-name" id="alcanciaStoreTitle">Alcancía</div>
+              <div class="store-dev-link">Nexo Apps • Finanzas personales</div>
+              <div class="store-tagline">Hecha en México. Controla tu dinero, metas de ahorro y compras diarias con Material You e IA opcional (usa tu propia clave de IA).</div>
+            </div>
+          </div>
+
+          <div class="store-metrics">
+            <div class="metric-cell"><div class="metric-val">v18.0</div><div class="metric-lbl">Versión</div></div>
+            <div class="metric-cell"><div class="metric-val">36</div><div class="metric-lbl">SDK de Android</div></div>
+            <div class="metric-cell"><div class="metric-val">Tu clave</div><div class="metric-lbl">IA opcional</div></div>
+            <div class="metric-cell"><div class="metric-val">Sin</div><div class="metric-lbl">Anuncios</div></div>
+            <div class="metric-cell"><div class="metric-val">ES · EN</div><div class="metric-lbl">Idiomas</div></div>
+          </div>
+        </div>
+
+        <section class="reveal">
+          <h2 style="font-size:1.45rem;margin-bottom:12px;">Vista previa de la app</h2>
+          <div class="screens-rail">
+            <button type="button" class="screen-card reveal" data-zoom="Inicio e IA — Saldo disponible, meta y asistente">
+              <span class="screen-frame">
+                <img alt="Captura de Inicio en Alcancía" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/Alcancia-android17/main/fastlane/metadata/android/es-MX/images/phoneScreenshots/1.png" />
+              </span>
+              <span class="screen-cap">Inicio e IA</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-1" data-zoom="Metas — Progreso de ahorro e historial">
+              <span class="screen-frame">
+                <img alt="Captura de Metas en Alcancía" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/Alcancia-android17/main/fastlane/metadata/android/es-MX/images/phoneScreenshots/2.png" />
+              </span>
+              <span class="screen-cap">Metas</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-2" data-zoom="Compras — Lista y total en vivo">
+              <span class="screen-frame">
+                <img alt="Captura de Compras en Alcancía" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/Alcancia-android17/main/fastlane/metadata/android/es-MX/images/phoneScreenshots/3.png" />
+              </span>
+              <span class="screen-cap">Compras</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-3" data-zoom="Ajustes — Material You, IA y seguridad">
+              <span class="screen-frame">
+                <img alt="Captura de Ajustes en Alcancía" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/Alcancia-android17/main/fastlane/metadata/android/es-MX/images/phoneScreenshots/4.png" />
+              </span>
+              <span class="screen-cap">Ajustes</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-3" data-zoom="Registro — Nuevo movimiento">
+              <span class="screen-frame">
+                <img alt="Captura de Nuevo movimiento en Alcancía" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/Alcancia-android17/main/fastlane/metadata/android/es-MX/images/phoneScreenshots/5.png" />
+              </span>
+              <span class="screen-cap">Nuevo movimiento</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="store-info-grid">
+          <div class="info-card reveal">
+            <h3>Acerca de esta app</h3>
+            <p>
+              Alcancía nace para simplificar el registro de finanzas personales en Android sin suscripciones ni pantallas recargadas.
+              Puedes anotar ingresos, gastos y aportes con texto o voz, seguir metas visuales y calcular el súper antes de pagar.
+            </p>
+          </div>
+          <div class="info-card reveal reveal-delay-1">
+            <h3>Cómo se desarrolló</h3>
+            <ul class="info-list">
+              <li>Kotlin nativo con Compose, Material You, vibración háptica y desbloqueo por huella o PIN.</li>
+              <li>Compilación automática en GitHub Actions con firma fija para actualizar sin perder tus datos.</li>
+              <li>Distribución abierta a través de <strong>Orion Store</strong> y GitHub Releases.</li>
+            </ul>
+          </div>
+          <div class="info-card privacy-card reveal" style="grid-column: 1 / -1;">
+            <h3>Seguridad y privacidad</h3>
+            <div class="safety-pills">
+              <span class="safety-pill">Sin anuncios</span>
+              <span class="safety-pill">Datos guardados en tu teléfono</span>
+              <span class="safety-pill">Huella / PIN</span>
+              <span class="safety-pill">API key vacía al instalar (usa tu propia clave de IA)</span>
+            </div>
+            <p style="margin-top:4px;">Si activas la IA, lo que le envíes se procesa en un servicio externo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cápsula inferior fija de Alcancía -->
+  <div class="store-bottom-bar" id="bar-alcancia" role="region" aria-label="Descargar Alcancía">
+    <a class="btn btn-primary btn-store-dl" href="https://rookieenough.github.io/Orion-Data/app/?id=alcancia-android17" target="_blank" rel="noopener noreferrer">
+      <svg class="ic sm" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M5 12v8h14v-8"/></svg>
+      Descargar en Orion Store
+    </a>
+    <a class="btn btn-ghost-sm btn-fwd" href="https://github.com/brayandavidvd-ship-it/Alcancia-android17/releases/latest" target="_blank" rel="noopener noreferrer">
+      GitHub Release
+    </a>
+  </div>
+
+  <!-- VISTA TIENDA: CLIMA -->
+  <div class="store-overlay" id="store-clima" role="dialog" aria-modal="true" aria-labelledby="climaStoreTitle">
+    <div class="store-topbar">
+      <div class="store-topbar-inner">
+        <button class="btn btn-tonal btn-sm btn-back" data-close="clima">
+          <svg class="ic sm" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Volver a Tienda
+        </button>
+        <div class="store-topbar-right">
+          <span class="status-chip live store-topbar-chip">En GitHub</span>
+          <button class="round-btn" data-share-store="clima" aria-label="Compartir Clima" title="Compartir enlace">
+            <svg class="ic sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="store-scroll">
+      <div class="store-body">
+        <div class="store-header reveal">
+          <div class="store-identity">
+            <div class="store-icon-lg"><svg viewBox="0 0 100 100"><use href="#icon-clima"/></svg></div>
+            <div>
+              <div class="store-app-name" id="climaStoreTitle">Clima</div>
+              <div class="store-dev-link">Nexo Apps • Meteorología</div>
+              <div class="store-tagline">Disponible en GitHub Releases y pronto en Orion Store. Pronóstico local limpio, rápido y adaptado dinámicamente a Material You.</div>
+            </div>
+          </div>
+
+          <div class="store-metrics">
+            <div class="metric-cell"><div class="metric-val">v1.0</div><div class="metric-lbl">Versión</div></div>
+            <div class="metric-cell"><div class="metric-val">37</div><div class="metric-lbl">SDK de Android</div></div>
+            <div class="metric-cell"><div class="metric-val">Tu clave</div><div class="metric-lbl">IA opcional</div></div>
+            <div class="metric-cell"><div class="metric-val">Sin</div><div class="metric-lbl">Anuncios</div></div>
+            <div class="metric-cell"><div class="metric-val">ES · EN</div><div class="metric-lbl">Idiomas</div></div>
+          </div>
+        </div>
+
+        <section class="reveal">
+          <h2 style="font-size:1.45rem;margin-bottom:12px;">Vista previa de la app</h2>
+          <div class="screens-rail">
+            <button type="button" class="screen-card reveal" data-zoom="Inicio — Clima actual y resumen con IA">
+              <span class="screen-frame">
+                <img alt="Captura de Inicio en Clima" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/CLIMA-Material-You-/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" />
+              </span>
+              <span class="screen-cap">Inicio e IA</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-1" data-zoom="Pronóstico — Por horas, 10 días y Preguntar a la IA">
+              <span class="screen-frame">
+                <img alt="Captura de Pronóstico en Clima" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/CLIMA-Material-You-/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" />
+              </span>
+              <span class="screen-cap">Pronóstico e IA</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-2" data-zoom="Detalles — UV, humedad, viento, presión y más">
+              <span class="screen-frame">
+                <img alt="Captura de Detalles en Clima" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/CLIMA-Material-You-/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" />
+              </span>
+              <span class="screen-cap">Detalles</span>
+            </button>
+
+            <button type="button" class="screen-card reveal reveal-delay-3" data-zoom="Personalización — Base de abrigo para recomendaciones">
+              <span class="screen-frame">
+                <img alt="Captura de Personalización en Clima" decoding="async" src="https://raw.githubusercontent.com/brayandavidvd-ship-it/CLIMA-Material-You-/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" />
+              </span>
+              <span class="screen-cap">Personalización</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="store-info-grid">
+          <div class="info-card reveal">
+            <h3>Objetivo</h3>
+            <p>
+              Consultar el clima del día de un vistazo sin anuncios ni ruido visual, integrándose con la paleta de colores adaptables de tu dispositivo.
+            </p>
+          </div>
+          <div class="info-card reveal reveal-delay-1">
+            <h3>Cómo se desarrolló</h3>
+            <ul class="info-list">
+              <li>Construida en Kotlin + Jetpack Compose para Android moderno.</li>
+              <li>Compilación automática en GitHub Actions con firma fija compartida para actualizar sin perder tus datos.</li>
+              <li>Sin anuncios, ligera y enfocada en la privacidad de tu ubicación y tus datos.</li>
+            </ul>
+          </div>
+          <div class="info-card privacy-card reveal" style="grid-column: 1 / -1;">
+            <h3>Seguridad y privacidad</h3>
+            <div class="safety-pills">
+              <span class="safety-pill">Sin anuncios</span>
+              <span class="safety-pill">Datos guardados en tu teléfono</span>
+              <span class="safety-pill">API key vacía al instalar (usa tu propia clave de IA)</span>
+            </div>
+            <p style="margin-top:4px;">Si activas la IA, lo que le envíes se procesa en un servicio externo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cápsula inferior fija de Clima -->
+  <div class="store-bottom-bar" id="bar-clima" role="region" aria-label="Descargar Clima">
+    <a class="btn btn-primary btn-store-dl" href="https://github.com/brayandavidvd-ship-it/CLIMA-Material-You-/releases/latest" target="_blank" rel="noopener noreferrer">
+      <svg class="ic sm" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+      Descargar en GitHub
+    </a>
+    <button type="button" class="btn btn-ghost-sm btn-clock" data-toast="Clima estará disponible pronto en Orion Store">
+      <svg class="ic sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      Pronto en Orion
+    </button>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+    <div class="lightbox-stage" id="lightboxStage"></div>
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button type="button" class="btn btn-tonal btn-sm btn-back" id="closeLightbox">Cerrar</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Listo</div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toast = document.getElementById('toast');
+      const STORE_NAMES = ['alcancia', 'clima'];
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(label);
+      }
+
+      /* Expressive You global: ripple + rebote de resorte visible al tocar */
+      const interactiveSel = '.btn, .round-btn, .nav-pill, .filter-btn, .seed-btn, .mobile-nav-item, .app-card, .screen-card';
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function triggerExpressiveTap(el, clientX, clientY) {
+        if (!el || prefersReducedMotion) return;
+        el.classList.remove('is-tapped');
+        void el.offsetWidth;
+        el.classList.add('is-tapped');
+        clearTimeout(el._tapTimer);
+        el._tapTimer = setTimeout(() => el.classList.remove('is-tapped'), 440);
+
+        const r = el.getBoundingClientRect();
+        const d = document.createElement('span');
+        d.className = 'ripple';
+        const sz = Math.max(r.width, r.height) * 0.95;
+        d.style.width = d.style.height = sz + 'px';
+        const cx = typeof clientX === 'number' && clientX > 0 ? clientX - r.left : r.width / 2;
+        const cy = typeof clientY === 'number' && clientY > 0 ? clientY - r.top : r.height / 2;
+        d.style.left = (cx - sz / 2) + 'px';
+        d.style.top = (cy - sz / 2) + 'px';
+        el.appendChild(d);
+        setTimeout(() => d.remove(), 540);
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest(interactiveSel);
+        if (btn) triggerExpressiveTap(btn, e.clientX, e.clientY);
+
+        const sh = e.target.closest('[data-share-store]');
+        if (sh) {
+          const storeKey = sh.getAttribute('data-share-store');
+          const baseUrl = window.location.href.split('#')[0];
+          copyText(baseUrl + '#' + storeKey, 'Enlace copiado');
+        }
+
+        const tt = e.target.closest('[data-toast]');
+        if (tt) showToast(tt.getAttribute('data-toast'));
+      });
+
+      /* ==============================================================
+         ANIMACIONES DE SCROLL (PÁGINA PRINCIPAL + TIENDA INTERNA)
+      ============================================================== */
+      const mainRevealEls = Array.from(document.querySelectorAll('main .reveal'));
+      let navLockUntil = 0;
+
+      function revealImmediately(container) {
+        if (!container) return;
+        if (container.classList.contains('reveal')) container.classList.add('is-visible');
+        container.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      function updateMainReveals() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const canHide = Date.now() > navLockUntil;
+        mainRevealEls.forEach((el) => {
+          if (el.classList.contains('hidden')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return;
+          const isShown = el.classList.contains('is-visible');
+          if (!isShown) {
+            if (rect.top < vh - 16 && rect.bottom > 24) el.classList.add('is-visible');
+          } else if (canHide) {
+            if (rect.bottom < -48 || rect.top > vh + 48) el.classList.remove('is-visible');
+          }
+        });
+      }
+
+      function updateStoreReveals(scroller) {
+        if (!scroller) return;
+        const sRect = scroller.getBoundingClientRect();
+        scroller.querySelectorAll('.reveal').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return;
+          const relTop = rect.top - sRect.top;
+          const relBottom = rect.bottom - sRect.top;
+          const vh = sRect.height;
+          const isShown = el.classList.contains('is-visible');
+          if (!isShown) {
+            if (relTop < vh - 16 && relBottom > 24) el.classList.add('is-visible');
+          } else {
+            if (relBottom < -48 || relTop > vh + 48) el.classList.remove('is-visible');
+          }
+        });
+      }
+
+      let mainRaf = 0;
+      function scheduleMainReveal() {
+        if (mainRaf) return;
+        mainRaf = requestAnimationFrame(() => {
+          mainRaf = 0;
+          updateMainReveals();
+        });
+      }
+
+      window.addEventListener('scroll', scheduleMainReveal, { passive: true });
+      window.addEventListener('resize', () => {
+        scheduleMainReveal();
+        positionFilterIndicator();
+      }, { passive: true });
+      updateMainReveals();
+
+      document.querySelectorAll('.store-scroll').forEach((scroller) => {
+        let sRaf = 0;
+        scroller.addEventListener('scroll', () => {
+          if (sRaf) return;
+          sRaf = requestAnimationFrame(() => {
+            sRaf = 0;
+            updateStoreReveals(scroller);
+          });
+        }, { passive: true });
+      });
+
+      /* Navegación suave desde cápsula superior */
+      const mobilePopover = document.getElementById('mobilePopover');
+      const stylePopover = document.getElementById('stylePopover');
+
+      document.querySelectorAll('[data-scroll]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (btn.tagName === 'A') e.preventDefault();
+          const sel = btn.getAttribute('data-scroll');
+          const target = document.querySelector(sel);
+          if (target) {
+            navLockUntil = Date.now() + 750;
+            revealImmediately(target);
+            target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            setTimeout(() => {
+              revealImmediately(target);
+              updateMainReveals();
+            }, 450);
+          }
+          document.querySelectorAll('.nav-pill').forEach((p) => {
+            p.classList.toggle('active', p.getAttribute('data-scroll') === sel);
+          });
+          mobilePopover.classList.remove('open');
+        });
+      });
+
+      /* Toggle modo claro/oscuro */
+      const themeSvg = document.getElementById('themeSvg');
+      const popThemeSwitch = document.getElementById('popThemeSwitch');
+      const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+      const moonPath = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+
+      function toggleTheme() {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        themeSvg.innerHTML = next === 'dark' ? sunPath : moonPath;
+        popThemeSwitch.textContent = next === 'dark' ? 'Oscuro' : 'Claro';
+      }
+      document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+      popThemeSwitch.addEventListener('click', toggleTheme);
+
+      /* Popovers */
+      const styleMenuBtn = document.getElementById('styleMenuBtn');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      styleMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobilePopover.classList.remove('open');
+        stylePopover.classList.toggle('open');
+      });
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stylePopover.classList.remove('open');
+        mobilePopover.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!stylePopover.contains(e.target) && !styleMenuBtn.contains(e.target)) stylePopover.classList.remove('open');
+        if (!mobilePopover.contains(e.target) && !mobileMenuBtn.contains(e.target)) mobilePopover.classList.remove('open');
+      });
+
+      /* Selector de color semilla */
+      const seedNames = { sky: 'Azul', lavender: 'Lavanda', sage: 'Salvia', terracotta: 'Terracota' };
+      document.querySelectorAll('.seed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = btn.getAttribute('data-seed');
+          html.setAttribute('data-seed', s);
+          document.querySelectorAll('.seed-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          showToast('Color: ' + seedNames[s]);
+        });
+      });
+
+      /* Filtro segmentado con pastilla deslizante */
+      const filterIndicator = document.getElementById('filterIndicator');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+
+      function positionFilterIndicator(btn) {
+        const target = btn || document.querySelector('.filter-btn.active');
+        if (!target || !filterIndicator) return;
+        filterIndicator.style.width = target.offsetWidth + 'px';
+        filterIndicator.style.transform = `translateX(${target.offsetLeft}px)`;
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => positionFilterIndicator());
+      }
+      requestAnimationFrame(() => positionFilterIndicator());
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          positionFilterIndicator(btn);
+
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('.app-card').forEach((card, i) => {
+            const match = f === 'all' || card.getAttribute('data-status') === f;
+            card.classList.toggle('hidden', !match);
+            if (match) {
+              card.classList.add('is-visible');
+              if (!prefersReducedMotion) {
+                card.style.animation = 'none';
+                void card.offsetWidth;
+                card.style.animation = `riseIn 480ms var(--spring) ${i * 70}ms both`;
+              }
+            }
+          });
+        });
+      });
+
+      /* ==============================================================
+         HISTORIAL + HASH (#alcancia, #clima) + LIGHTBOX + ATRÁS ANDROID
+      ============================================================== */
+      let activeStore = null;
+      let canUseHistory = true;
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxStage = document.getElementById('lightboxStage');
+      const lightboxCap = document.getElementById('lightboxCap');
+
+      function getHashStore() {
+        const h = (window.location.hash || '').replace('#', '').toLowerCase();
+        return STORE_NAMES.includes(h) ? h : null;
+      }
+
+      function showStoreUI(name) {
+        if (activeStore && activeStore !== name) hideStoreUI(activeStore);
+        const overlay = document.getElementById('store-' + name);
+        const bar = document.getElementById('bar-' + name);
+        if (!overlay || !bar) return;
+
+        const scroller = overlay.querySelector('.store-scroll');
+        if (scroller) {
+          scroller.scrollTop = 0;
+          scroller.querySelectorAll('.reveal').forEach((el) => el.classList.remove('is-visible'));
+        }
+
+        overlay.classList.add('open');
+        bar.classList.add('open');
+        document.body.classList.add('modal-open');
+        stylePopover.classList.remove('open');
+        mobilePopover.classList.remove('open');
+        activeStore = name;
+
+        if (scroller) {
+          void overlay.offsetWidth;
+          requestAnimationFrame(() => updateStoreReveals(scroller));
+          setTimeout(() => updateStoreReveals(scroller), 140);
+        }
+      }
+
+      function hideStoreUI(name) {
+        const target = name || activeStore;
+        if (!target) return;
+        const overlay = document.getElementById('store-' + target);
+        const bar = document.getElementById('bar-' + target);
+        if (overlay) overlay.classList.remove('open');
+        if (bar) bar.classList.remove('open');
+        if (activeStore === target) activeStore = null;
+        document.body.classList.remove('modal-open');
+      }
+
+      function showLightboxUI(media, caption) {
+        lightboxStage.innerHTML = '';
+        lightboxStage.appendChild(media.cloneNode(true));
+        lightboxCap.textContent = caption || '';
+        lightbox.classList.add('open');
+      }
+
+      function hideLightboxUI() {
+        lightbox.classList.remove('open');
+      }
+
+      function openStore(name) {
+        if (activeStore === name) return;
+        try {
+          history.pushState({ store: name, lightbox: false }, '', '#' + name);
+        } catch (e) {
+          canUseHistory = false;
+        }
+        showStoreUI(name);
+      }
+
+      function requestCloseStore(name) {
+        const target = name || activeStore;
+        if (!target) return;
+        if (canUseHistory && history.state && history.state.store) {
+          history.back();
+        } else {
+          hideStoreUI(target);
+          try {
+            history.replaceState({ store: null, lightbox: false }, '', window.location.pathname + window.location.search);
+          } catch (e) {
+            if (getHashStore()) window.location.hash = '';
+          }
+        }
+      }
+
+      function openLightbox(media, caption) {
+        showLightboxUI(media, caption);
+        try {
+          history.pushState({ store: activeStore, lightbox: true }, '', '#' + (activeStore || ''));
+        } catch (e) {
+          canUseHistory = false;
+        }
+      }
+
+      function requestCloseLightbox() {
+        if (!lightbox.classList.contains('open')) return;
+        if (canUseHistory && history.state && history.state.lightbox) {
+          history.back();
+        } else {
+          hideLightboxUI();
+        }
+      }
+
+      /* Inicialización de estado según URL con hash (#alcancia o #clima) */
+      (function initHistoryAndHash() {
+        const initialStore = getHashStore();
+        if (initialStore) {
+          try {
+            history.replaceState({ store: null, lightbox: false }, '', window.location.pathname + window.location.search);
+            history.pushState({ store: initialStore, lightbox: false }, '', '#' + initialStore);
+          } catch (e) {
+            canUseHistory = false;
+          }
+          showStoreUI(initialStore);
+        } else {
+          try {
+            if (!history.state || !('store' in history.state)) {
+              history.replaceState({ store: null, lightbox: false }, '', window.location.href);
+            }
+          } catch (e) {
+            canUseHistory = false;
+          }
+        }
+      })();
+
+      window.addEventListener('popstate', (e) => {
+        const st = e.state || {};
+        const hashStore = getHashStore();
+        const targetStore = st.store || hashStore;
+        const wantLightbox = Boolean(st.lightbox);
+
+        if (!wantLightbox && lightbox.classList.contains('open')) {
+          hideLightboxUI();
+        }
+
+        if (targetStore) {
+          if (activeStore !== targetStore) showStoreUI(targetStore);
+        } else {
+          if (lightbox.classList.contains('open')) hideLightboxUI();
+          if (activeStore) hideStoreUI();
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hashStore = getHashStore();
+        if (hashStore && activeStore !== hashStore) {
+          showStoreUI(hashStore);
+        } else if (!hashStore && activeStore) {
+          if (lightbox.classList.contains('open')) hideLightboxUI();
+          hideStoreUI();
+        }
+      });
+
+      document.querySelectorAll('[data-open]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const name = el.getAttribute('data-open');
+          setTimeout(() => openStore(name), prefersReducedMotion ? 0 : 90);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStore(el.getAttribute('data-open'));
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-close');
+          setTimeout(() => requestCloseStore(target), prefersReducedMotion ? 0 : 140);
+        });
+      });
+
+      document.querySelectorAll('.screen-card').forEach((sc) => {
+        sc.addEventListener('click', () => {
+          const media = sc.querySelector('.screen-frame img');
+          if (!media) return;
+          openLightbox(media, sc.getAttribute('data-zoom') || '');
+        });
+      });
+
+      document.getElementById('closeLightbox').addEventListener('click', () => {
+        setTimeout(() => requestCloseLightbox(), prefersReducedMotion ? 0 : 130);
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) requestCloseLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (stylePopover.classList.contains('open') || mobilePopover.classList.contains('open')) {
+          stylePopover.classList.remove('open');
+          mobilePopover.classList.remove('open');
+          return;
+        }
+        if (lightbox.classList.contains('open')) {
+          requestCloseLightbox();
+          return;
+        }
+        if (activeStore) {
+          requestCloseStore(activeStore);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
